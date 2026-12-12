@@ -1,0 +1,6 @@
+id=secrip-phantom
+name=Secrip PHANTOM
+version=0.3.0-dev
+versionCode=30
+author=Secrip
+description=Experimental Debian userspace environment for rooted Android devices.
