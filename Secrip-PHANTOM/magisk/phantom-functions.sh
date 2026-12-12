@@ -1,7 +1,7 @@
 #!/system/bin/sh
 PHANTOM_MODDIR="${0%/*}"
 PHANTOM_DATA="/data/adb/phantom"
-PHANTOM_ROOTFS="$PHANTOM_MODDIR/linux/rootfs"
+PHANTOM_ROOTFS="$PHANTOM_DATA/linux/rootfs"
 PHANTOM_MOUNTS="$PHANTOM_ROOTFS/.phantom-mounts"
 
 phantom_help() {
