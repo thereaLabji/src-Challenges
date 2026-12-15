@@ -47,7 +47,7 @@ public final class MainActivity extends Activity {
         output.setTextColor(0xFFE8E8F0);
         output.setTextSize(13);
         output.setTypeface(Typeface.MONOSPACE);
-        output.setText("PHANTOM 0.1.0-dev\\nTap 'Check root' to begin.\\n");
+        output.setText("PHANTOM 0.1.0-dev\nTap 'Check root' to begin.\n");
         output.setPadding(10, 10, 10, 10);
         scroll.addView(output);
         root.addView(scroll, new LinearLayout.LayoutParams(-1, 0, 1));
@@ -79,19 +79,19 @@ public final class MainActivity extends Activity {
     }
 
     private void execute(String cmd) {
-        append("\\n$ " + cmd + "\\n");
+        append("\n$ " + cmd + "\n");
         worker.execute(() -> {
             StringBuilder result = new StringBuilder();
             try {
                 Process p = new ProcessBuilder("su", "-c", cmd).redirectErrorStream(true).start();
                 try (BufferedReader reader = new BufferedReader(new InputStreamReader(p.getInputStream()))) {
                     String line;
-                    while ((line = reader.readLine()) != null) result.append(line).append('\\n');
+                    while ((line = reader.readLine()) != null) result.append(line).append('\n');
                 }
                 int code = p.waitFor();
-                result.append("[exit ").append(code).append("]\\n");
+                result.append("[exit ").append(code).append("]\n");
             } catch (Exception e) {
-                result.append("ERROR: ").append(e).append('\\n');
+                result.append("ERROR: ").append(e).append('\n');
             }
             append(result.toString());
         });
