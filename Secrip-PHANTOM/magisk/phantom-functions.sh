@@ -92,6 +92,7 @@ phantom_install_rootfs() {
 }
 
 phantom_mount_cleanup() {
+  RESULT=0
   for NAME in devpts dev sys proc; do
     case "$NAME" in
       proc) TARGET="$PHANTOM_ROOTFS/proc" ;;
@@ -101,11 +102,16 @@ phantom_mount_cleanup() {
     esac
     if [ -f "$PHANTOM_MOUNTS/$NAME" ]; then
       if phantom_is_mounted "$TARGET"; then
-        umount "$TARGET" 2>/dev/null || umount -l "$TARGET" 2>/dev/null || echo "Could not unmount $TARGET" >&2
+        if ! umount "$TARGET" 2>/dev/null; then
+          echo "Could not unmount $TARGET; keeping its state marker." >&2
+          RESULT=1
+          continue
+        fi
       fi
       rm -f "$PHANTOM_MOUNTS/$NAME"
     fi
   done
+  return "$RESULT"
 }
 
 phantom_mount() {
