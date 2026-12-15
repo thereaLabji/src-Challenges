@@ -120,7 +120,7 @@ phantom_mount() {
   command -v chroot >/dev/null 2>&1 || { echo "chroot command unavailable."; return 1; }
   command -v mountpoint >/dev/null 2>&1 || { echo "mountpoint unavailable; refusing to guess mount state."; return 1; }
   mkdir -p "$PHANTOM_ROOTFS/proc" "$PHANTOM_ROOTFS/sys" "$PHANTOM_ROOTFS/dev" "$PHANTOM_ROOTFS/dev/pts" "$PHANTOM_MOUNTS" || return 1
-  phantom_mount_cleanup
+  phantom_mount_cleanup || { echo "Previous PHANTOM mounts could not be fully cleaned up."; return 1; }
   for TARGET in "$PHANTOM_ROOTFS/proc" "$PHANTOM_ROOTFS/sys" "$PHANTOM_ROOTFS/dev" "$PHANTOM_ROOTFS/dev/pts"; do
     if phantom_is_mounted "$TARGET"; then
       echo "Refusing to mount over an existing mount: $TARGET"
@@ -139,7 +139,7 @@ phantom_mount() {
 }
 
 phantom_unmount() {
-  phantom_mount_cleanup
+  phantom_mount_cleanup || return 1
   rmdir "$PHANTOM_MOUNTS" 2>/dev/null
 }
 
