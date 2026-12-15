@@ -55,7 +55,7 @@ class App(tk.Tk):
         self.text = tk.Text(self, wrap="word", font=("Consolas", 10))
         self.text.pack(fill="both", expand=True, padx=12, pady=12)
         self.report = None
-        self.text.insert("end", "Connect an Android device with USB debugging enabled.\\n")
+        self.text.insert("end", "Connect an Android device with USB debugging enabled.\n")
 
     def run_collect(self):
         try:
